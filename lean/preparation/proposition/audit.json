@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原文第 58 页只要求某个正指数，未指定数值。C 等于零或取负值均不属于两个题面和冻结目标的候选。",
+      "clause": "uniform-exponent",
+      "conclusion": "正向证明须给出统一 C 并证明全部适用情形收敛。否证须为每个正 C 给出满足两前件而结论失败的一对函数和序列。",
+      "definitions": "冻结定义是闭合命题 wishpool_target_prop。其正命题是存在统一指数，使指定误差蕴含指定几乎处处极限。",
+      "dependencies": "Formal Conjectures 固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos996.erdos_996 第 45 行起具有同一正命题。Yang 选用的较早源版 49ef5b451a9150f2b06d7086a41dba99493f2f89 在该正命题外多一层答案包装。两版的命题主体文字相同。",
+      "hypotheses": "0 < C 与其后的全称断言合取。间隙和误差界是全称断言内的两个蕴含前件，均需满足。",
+      "nonvacuity": "常值函数与序列 n_k 等于二的 k 次幂提供满足前件的实例，零尾误差对任意正指数都是大 O。",
+      "quantifiers": "存在量词先选择同一个正实数 C，随后才全称选取 f 与 n，因此既不能按函数也不能按序列改变指数。",
+      "scope_and_credit": "Paul Erdős 是 1949 年与 1964 年原问的作者。Ho 与 Yang 各给出一对反例，同时适用所有正 C，故完整覆盖冻结命题的否定。 [固定 Formal Conjectures 声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/996.lean#L45)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1949 年稿的零均值与单位平方范数是归一化。对非恒定函数减去均值并除以正的 L² 范数，再把尺度和均值还原。常值函数的结论直接成立。",
+      "clause": "circle-and-measure",
+      "conclusion": "把两实分量的几乎处处极限合并得到复值均值到积分的收敛。实值情形也是复值全称断言的特例。",
+      "definitions": "AddCircle 1 是实数模整数的商，周期一的 Haar 概率测度对应单位区间的勒贝格测度。n k • x 是加法圆内的整数倍。",
+      "dependencies": "圆周上的非零整数倍映射保持归一化 Haar 测度，可将每个非零尺度下代表元一致的满测集作可数交。有限个零尺度取值只进入前缀。",
+      "hypotheses": "原文的实值平方可积情形可检验复值断言。对称 Fourier 投影与取实部、虚部交换，两部分的误差各自不超过原误差。",
+      "nonvacuity": "Haar 测度的总质量为一，实值指示函数自然嵌入复值 L²。Yang 所用的指示函数因此属于冻结目标的函数域。",
+      "quantifiers": "圆周及测度固定。函数遍历该测度下整个复值平方可积空间，样点随后在收敛结论中量化。",
+      "scope_and_credit": "原文在单位区间写周期性取值。Lean 用周期一加法圆和 Lp 等价类表达同一命题。Yang 的反例组装显式处理所选代表元。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "截止 m 等于零时只保留零频和圆周均值。一般 m 同时包含两端频率及零频，吻合条件 |ℓ| ≤ m。",
+      "clause": "symmetric-fourier-sum",
+      "conclusion": "Lean 的 fourierPartial 与两种题面的 S_m 相同，因此误差项是该对称 Fourier 投影的 L² 尾误差。",
+      "definitions": "Finset.Icc 给出从 −m 到 m 的整数频率，fourier i x 用正复指数重构，fourierCoeff 用其负频率复指数对 f 积分。",
+      "dependencies": "Mathlib 的 fourier_coe_apply 和 fourierCoeff 定义给出指数符号和同一归一化测度。KaTeX 输出保留了整数频率、绝对值界及两处指数符号。",
+      "hypotheses": "平方可积函数在有限 Haar 测度下可积。有限频率和由连续指数函数构成，在同一测度下也平方可积。",
+      "nonvacuity": "常值函数始终被部分和完整恢复，有限三角多项式达到最大频率之后也被完整恢复。",
+      "quantifiers": "每个 f、自然数截断阶数 m 与圆周样点确定唯一部分和，频率求和遍历闭整数区间。",
+      "scope_and_credit": "1964 年第 57 页称其为 Fourier 级数的第 n 部分和，固定目录与两篇外部解答都采用同一个对称截断。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若最终不等式开始处的项恰为零，下一项严格为正，删去这一项后使用尾列。初始的重复项也只在有限前缀。",
+      "clause": "lacunary-sampling",
+      "conclusion": "设删去 J 项。原均值等于前缀和除以 N 加上尾列前 N−J 项均值乘以 (N−J)/N，所以在每个样点有相同的极限判定。",
+      "definitions": "Lean 的乘法不等式是 q 乘当前项严格小于下一项。对正项作除法即原文的严格比值下界。",
+      "dependencies": "固定 Formal Conjectures 的 IsLacunary 是最终严格比值下界。有限前缀等价只用均值恒等式与每个固定点的有限前缀和。",
+      "hypotheses": "全程正整数间隙序列自然满足 Lean 前件。对最终满足 Lean 前件的自然数序列，删除有限开头即可得到每项为正且全程满足间隙的尾列。",
+      "nonvacuity": "二的幂列取 q 等于二分之三即可。Ho 与 Yang 的反例序列也都满足相邻项至少翻倍，因此可取同一个严格小于二的 q。",
+      "quantifiers": "对各序列存在一个固定实比值下界 q 大于一。英文与中文对全索引提条件，Lean 用同一个 q 给最终所有索引下界。",
+      "scope_and_credit": "Erdős 的猜想遍历所有间隙序列。Raikov 的固定整数底数幂列是已有正面特例，可跳过指数的二进制反例序列与该特例相容。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m 以自然数趋于无穷时，三次对数最终为正且趋于无穷，Lean 对小 m 的对数或除法取值不改变所判定的大 O。",
+      "clause": "triple-logarithmic-bound",
+      "conclusion": "此处给出误差蕴含的前件。取 y 为 log log m，则 (log y)^C 除以 √y 趋于零，解释双重对数端点界如何满足每个正 C 的前件。",
+      "definitions": "eLpNorm 的指数为 2，取实值给出有限 L² 范数。右端对自然数 m 实数化后连续取三次自然对数，将结果取正实指数幂再取倒数。",
+      "dependencies": "依赖同一归一化 Haar 测度和对称截断，以及 Mathlib 对 atTop 上 Asymptotics.IsBigO 的定义。中英文这一展示公式的 KaTeX HTML 和 MathML 相同。",
+      "hypotheses": "平方可积类与连续部分和之差仍平方可积，扩展范数有限。原文平方误差的正指数除以二即题面的范数指数。",
+      "nonvacuity": "Ho 定理 1.1 与 Yang 定理 1.1 的尾界都在每个充分大截止上成立，每个固定正 C 都可由同一构造取得所需估计。",
+      "quantifiers": "固定 C、f 与 n 后，IsBigO 在自然数 atTop 上存在常数与截止阈值，其后要求每个 m 都满足误差界。",
+      "scope_and_credit": "Matsuyama 1966 年第 260 页推论是双重对数指数大于二分之一的正面结果。Ho 的 v3 定理 1.1 在二分之一端点给反例，Yang 也在该端点给出有界反例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把序列改用零起编号仍在长度 N 的和里取完全相同的 N 项。总化的 N 等于零项从 atTop 极限中消失。",
+      "clause": "sampling-average",
+      "conclusion": "Tendsto 的目标邻域是 f 的圆周积分。只要在正测集上未趋于该积分，就能否证当前几乎处处陈述。",
+      "definitions": "Finset.range N 正好包含 N 个零起索引，原文采用从一开始的编号。N 的复数嵌入使除法和积分同为复值。",
+      "dependencies": "原文式（12）的取小数部分在加法圆上由自然数倍实现。Bochner 积分和复数邻域给出同一极限值与收敛含义。",
+      "hypotheses": "该结论同时受间隙条件和 Fourier 尾界约束。有限测度下的 L² 蕴含 L¹，使所写圆周积分存在。",
+      "nonvacuity": "非零常值函数的均值从 N 大于零起就等于其积分。Ho 的均值几乎处处上极限无穷，Yang 的上极限至少四分之三而积分至多十六分之一。",
+      "quantifiers": "给定 f、n 及几乎每个固定 x，N 遍历所有趋于无穷的自然数，必须有整个均值序列的极限。",
+      "scope_and_credit": "Ho v3 的定理 1.2 讨论部分和增长，和本题匹配的是定理 1.1。Yang 的定理 1.1 与推论 1.2 用有界指示函数击破趋于积分的结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每一非零整数倍映射拉回代表元相等的满测集，再对可数次采样取交。有限前缀对逐点极限无影响。",
+      "clause": "almost-everywhere-limit",
+      "conclusion": "Lean 保留肯定命题。Yang 固定代码中的 Erdos996.erdos996_main 证明 ¬ SourceStatement，erdos996_answer 等价地给出 False ↔ SourceStatement。",
+      "definitions": "Mathlib 的 volume_eq_smul_haarAddCircle 给出圆周体积为周期的系数乘 Haar 概率测度。周期取一时两测度相等。",
+      "dependencies": "已逐字核对 Yang 提交 c08e079f0f05a57cedee8fa5d8b31bf2e2a760c6 的 Main、Statement、Assembly 和许可原件。保存的上游运行 36271075453 第 1 次尝试在该提交显示 Success。本站准入和否证应以本站题仓对应提交的必需 CI 及同运行同尝试的产物验收。",
+      "hypotheses": "积分和 L² 尾界使用 μ，收敛的几乎处处条件使用默认 volume。由周期一的测度等式，这三个位置使用同一个概率测度。",
+      "nonvacuity": "圆周为概率空间。Yang 的固定组装把上极限与积分之间的差距转成几乎处处收敛结论的否定，且使用的是同一构造对应的 L² 代表元。",
+      "quantifiers": "几乎处处量词位于 f 与 n 的全称量词之后，例外的零测集可以依赖这对函数和序列。",
+      "scope_and_credit": "Yang 的 Lean 源码适用 Apache 2.0，论文适用 CC BY 4.0。Ho 的 arXiv v3 同为 CC BY 4.0。三条完整解答引文已登记 prior-solution。冻结坐标为 awaiting_review，当前依据只支持本次来源审核和外部否证。 [Yang 声明](https://github.com/ethn-y/erdos-996-lean/blob/c08e079f0f05a57cedee8fa5d8b31bf2e2a760c6/Erdos996/Main.lean#L11) [Yang 上游 CI](https://github.com/ethn-y/erdos-996-lean/actions/runs/36271075453/attempts/1)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1fe37506ccc667afa88b97624aa5d0b078b62ed16911c0e534270040f11f55c5",
+  "repository": "lean4human/L4H-20261213-234551-8EDD-LacunaryAveragesWithTripleLogarithmicFourierDecay",
+  "reviewer_operation": "site-review-d7MU_12vT3lYT4dbGmEvHVJkXFDp7HK8GQny92KAHoM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本条以清单 entry.json 固定的 Erdős Problems 996 主问题为准。该页面问一个 absolute constant，并把收敛值写为积分。Erdős 1964 年论文第 58 页式（16）后一段明确写出 “for a certain c > 0, but I have not been able to decide this.”，所替换的是第 57 页式（13）的平方误差条件，结论取该页式（12）。1949 年第 52 页式（5）后的段落已有同一猜测，承接第 51 页定理 2。开平方令 c 等于两倍的范数指数，保持存在统一正指数的真值。固定中文和英文的题名、出处与四个题面和假设字段均已和第 3 版管理回读比对。KaTeX 0.19.1 成功渲染英文 18 处及中文 17 处，三个展示公式在两种语言中相同。管理引文以两条 original-conjecture 记录原提问，1949 年条记录 Paul Erdős 和 sourceYear 1949。research-paper、conjecture、harmonic-analysis 和 erdos-problems 标签与原版及题意相符，targetRegistration.kind 为 open-question。Matsuyama 1966 年第 260 页推论覆盖双重对数指数严格大于二分之一的较强条件。Ho 的定理 1.1 和 Yang 的推论 1.2 解决本条完整猜想，管理详情以 prior-solution 记录两篇书面结果及 Yang 的固定 Lean 声明。原文第 58 页还问取整幂序列的收敛性和哪些间隙序列普遍有效，部分和增长问题亦独立。Yang 的指示函数同时给出有界函数普遍收敛问的反例，本题登记的是三重对数命题。 [1964 原文](https://users.renyi.hu/~p_erdos/1964-24.pdf#page=7) [1949 原文](https://users.renyi.hu/~p_erdos/1949-09.pdf#page=2) [固定入口的原网页](https://www.erdosproblems.com/996) [Matsuyama 推论](https://www.jstage.jst.go.jp/article/tmj1949/18/3/18_3_259/_pdf#page=2) [Ho v3 定理 1.1](https://arxiv.org/html/2604.18535v3#S1.Thmtheorem1) [Yang 固定论文第 2 页](https://github.com/ethn-y/erdos-996-lean/blob/c08e079f0f05a57cedee8fa5d8b31bf2e2a760c6/paper/main.pdf#page=2)",
+  "source_digest": "de94ec272411f88897ac9c031241089a50120cf4618d7c4c785472f612c00e9d",
+  "target_id": "proposition"
+}
