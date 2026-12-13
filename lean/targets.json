@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261213-234551-8EDD-LacunaryAveragesWithTripleLogarithmicFourierDecay",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f2952b711b65fce8330ca24087499da8facea3c2d030b73822719c3af8b5b865",
+      "source": {
+        "revision": "187dfb57c51bd9741ceba7051d4ee4a8f472cfdf",
+        "path": "README.md",
+        "sha256": "83dc71f21aff067075cf37815a6bcacc82878420ec1a9171b4e72c8c1d077da4",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Compositio Mathematica 16 (1964), Section II, printed pp. 57–58, equations (12) and (13) and the paragraph after (16). Earlier statement in Transactions of the American Mathematical Society 67 (1949), printed p. 52, after (5).",
+        "prior_credit": "Paul Erdős proposed the triple-logarithmic condition by 1949 and restated it in 1964. Noboru Matsuyama proved convergence at stronger double-logarithmic rates in 1966. Boon Suan Ho disproved the full conjecture in 2026 with a double-logarithmic endpoint counterexample. Ethan Yang gave an independent bounded counterexample and formalized the disproof in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a constant $C>0$ such that, for every square-integrable function $f$ on the circle and every lacunary sequence $(n_k)$ of positive integers, the Fourier tail estimate\n\n$$\\lVert f-S_m f\\rVert_{L^2(\\mathbb T)}=O\\!\\left(\\frac{1}{(\\log\\log\\log m)^C}\\right)\\qquad(m\\to\\infty)$$\n\nimplies\n\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{k=1}^{N} f(n_k x)=\\int_{\\mathbb T} f(t)\\,d\\mu(t)$$\n\nfor $\\mu$-almost every $x\\in\\mathbb T$?",
+          "title": "Erdős Problem 996 on Fourier tails and lacunary averages",
+          "value": "A precise formulation captures the one exponent required to work for every function and every lacunary sequence. It makes the Fourier approximation condition and the almost-everywhere convergence claim jointly checkable."
+        },
+        "zh": {
+          "statement": "是否存在一个常数 $C>0$，使得对单位圆周上每个平方可积函数 $f$ 和任意正整数间隙序列 $(n_k)$，只要傅里叶截断误差满足\n\n$$\\lVert f-S_m f\\rVert_{L^2(\\mathbb T)}=O\\!\\left(\\frac{1}{(\\log\\log\\log m)^C}\\right)\\qquad(m\\to\\infty)$$\n\n就有\n\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{k=1}^{N} f(n_k x)=\\int_{\\mathbb T} f(t)\\,d\\mu(t)$$\n\n对几乎处处的 $x$ 成立？",
+          "title": "傅里叶截断误差与间隙序列采样均值（Erdős 问题 996）",
+          "value": "形式化固定了对所有函数及间隙序列统一的指数，使傅里叶截断误差与采样均值几乎处处收敛的关系可由证明或反例检验。"
+        }
+      }
+    }
+  }
 }
