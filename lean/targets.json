@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f2952b711b65fce8330ca24087499da8facea3c2d030b73822719c3af8b5b865",
-      "source": {
-        "revision": "e4a67d94c8d777b15d678b57a9ae662632ecc8f5",
-        "path": "README.md",
-        "sha256": "de94ec272411f88897ac9c031241089a50120cf4618d7c4c785472f612c00e9d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Compositio Mathematica 16 (1964), Section II, printed pp. 57–58, equations (12) and (13) and the paragraph after (16). Earlier statement in Transactions of the American Mathematical Society 67 (1949), printed p. 52, after (5).",
-        "prior_credit": "Paul Erdős proposed the triple-logarithmic condition by 1949 and restated it in 1964. Noboru Matsuyama proved convergence at stronger double-logarithmic rates in 1966. Boon Suan Ho disproved the full conjecture in 2026 with a double-logarithmic endpoint counterexample. Ethan Yang gave an independent bounded counterexample and formalized the disproof in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Is there a constant $C>0$ such that, for every square-integrable function $f$ on the circle and every lacunary sequence $(n_k)$ of positive integers, the Fourier tail estimate\n\n$$\\lVert f-S_m f\\rVert_{L^2(\\mathbb T)}=O\\!\\left(\\frac{1}{(\\log\\log\\log m)^C}\\right)\\qquad(m\\to\\infty)$$\n\nimplies\n\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{k=1}^{N} f(n_k x)=\\int_{\\mathbb T} f(t)\\,d\\mu(t)$$\n\nfor $\\mu$-almost every $x\\in\\mathbb T$?",
@@ -35,7 +23,43 @@
           "title": "傅里叶截断误差与间隙序列采样均值（Erdős 问题 996）",
           "value": "形式化固定了对所有函数及间隙序列统一的指数，使傅里叶截断误差与采样均值几乎处处收敛的关系可由证明或反例检验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最终间隙使序列最终严格递增且为正，删除可能包括零在内的有限前缀即可。所有小阶数的实对数特例及 N 为零的除法都被各自的趋于无穷滤子排除。零函数、常值函数和零频率保留在范围内。",
+        "correspondence": {
+          "conclusion": "沿全体自然数平均长度，有限采样和除以该长度，逐点趋于函数的圆周积分。几乎处处量词在固定指数、函数和序列之后。",
+          "correspondence": "对历史原文的平方误差界开平方并重命名正指数。实值断言通过取实部和虚部、各自应用断言及相交两个满测集而等价于复值断言。最终间隙序列可删除有限前缀，截尾均值与原均值有相同极限。",
+          "definitions": "周期为一的加法圆对应实数模整数，Haar 概率测度对应单位区间上的勒贝格测度。截断取从负截止阶数到正截止阶数的整数频率。Fourier 系数用负号，重构用正号。",
+          "hypotheses": "先选正实指数，再任取平方可积函数与整数序列。间隙比下界可依赖序列，误差界只对充分大的自然数截止阶数成立。两个条件共同进入收敛结论。",
+          "reviewer": "site-review-d7MU_12vT3lYT4dbGmEvHVJkXFDp7HK8GQny92KAHoM",
+          "scope": "当前目标固定 Erdős 问题 996 的三重对数猜想。Ho 定理 1.1 与 Yang 推论 1.2 分别完整否证本目标。原文的取整幂子问、一般序列分类及相邻的部分和增长问题各有独立范围。",
+          "source_statement": "Erdős 1949 年论文第 52 页式（5）后的猜想，在 1964 年论文第二节第 58 页式（16）后的段落重述。按第 57 页式（12）及（13），问题是某个统一的正三重对数指数能否保证间隙均值几乎处处趋于积分。固定 Erdős 问题 996 页面给出同一范数表述。"
+        },
+        "dependencies": "核对了固定 Formal Conjectures 正命题及其最终间隙定义、Mathlib 的 Fourier 符号与周期一的体积等式，并用 KaTeX 0.19.1 渲染管理回读及冻结题面实际包含的 35 处公式。本站准入及否证状态由题仓的固定提交、必需 CI 和对应交付回执确定。",
+        "domains": "指数和间隙比是实数，频率是整数，截止阶数和均值长度是自然数，样点在周期一的加法圆，函数是归一化 Haar 测度下的复值平方可积类。",
+        "evidence": {
+          "audit_sha256": "ab2c47abeca0e7ec880b2b3c60cb0f71eab24fd3bdad9a0912546a34294444bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1fe37506ccc667afa88b97624aa5d0b078b62ed16911c0e534270040f11f55c5"
+        },
+        "nonvacuity": "取常值函数与二的幂列可同时满足两个假设。外部反例同样同时满足两个假设，且 Ho 的同一对反例和 Yang 的同一对反例各自适用每个正指数。",
+        "preparer": "site-publication-e4a67d94c8d777b15d678b57a9ae662632ecc8f5",
+        "reviewer": "site-review-d7MU_12vT3lYT4dbGmEvHVJkXFDp7HK8GQny92KAHoM",
+        "source_sha256": "de94ec272411f88897ac9c031241089a50120cf4618d7c4c785472f612c00e9d",
+        "target_digest": "f2952b711b65fce8330ca24087499da8facea3c2d030b73822719c3af8b5b865"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Compositio Mathematica 16 (1964), Section II, printed pp. 57–58, equations (12) and (13) and the paragraph after (16). Earlier statement in Transactions of the American Mathematical Society 67 (1949), printed p. 52, after (5).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the triple-logarithmic condition by 1949 and restated it in 1964. Noboru Matsuyama proved convergence at stronger double-logarithmic rates in 1966. Boon Suan Ho disproved the full conjecture in 2026 with a double-logarithmic endpoint counterexample. Ethan Yang gave an independent bounded counterexample and formalized the disproof in Lean.",
+        "revision": "e4a67d94c8d777b15d678b57a9ae662632ecc8f5",
+        "sha256": "de94ec272411f88897ac9c031241089a50120cf4618d7c4c785472f612c00e9d"
+      },
+      "state": "ready",
+      "target_digest": "f2952b711b65fce8330ca24087499da8facea3c2d030b73822719c3af8b5b865"
     }
   }
 }
